@@ -19,4 +19,11 @@ public sealed class OperationResult<T> : OperationResult
     /// </summary>
     [JsonPropertyName("value")]
     public new T? Value { get; set; }
+
+    // Keep typed writes unboxed while exposing the same payload through the base view.
+    private protected override object? UntypedValue
+    {
+        get => Value;
+        set => Value = value is null ? default : (T)value;
+    }
 }

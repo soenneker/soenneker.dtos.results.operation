@@ -31,7 +31,13 @@ public class OperationResult
     /// This property is <see langword="null"/> when the operation fails.
     /// </summary>
     [JsonPropertyName("value")]
-    public object? Value { get; set; }
+    public object? Value
+    {
+        get => UntypedValue;
+        set => UntypedValue = value;
+    }
+
+    private protected virtual object? UntypedValue { get; set; }
 
     /// <summary>
     /// Problem details describing the error when the operation fails.
